@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getCategories, createItem, isLoggedIn } from '../api';
 import LocationPicker from '../components/LocationPicker';
+import { uploadImageToCloudinary, attachImageToItem } from '../api';
 
 function ReportItem() {
   const [categories, setCategories] = useState([]);
@@ -13,6 +14,8 @@ function ReportItem() {
   const [longitude, setLongitude] = useState('');
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(false);
+  const [photo, setPhoto] = useState(null);
+  const [uploading, setUploading] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -26,9 +29,10 @@ function ReportItem() {
   async function handleSubmit(e) {
     e.preventDefault();
     setError(null);
+    setUploading(true);
 
     try {
-      await createItem({
+      const item = await createItem({
         report_type: reportType,
         category: Number(category),
         description,
@@ -36,10 +40,18 @@ function ReportItem() {
         latitude: Number(latitude),
         longitude: Number(longitude),
       });
+
+      if (photo) {
+        const imageUrl = await uploadImageToCloudinary(photo);
+        await attachImageToItem(item.id, imageUrl);
+      }
+
       setSuccess(true);
       setTimeout(() => navigate('/dashboard'), 1500);
     } catch (err) {
       setError(err.message);
+    } finally {
+      setUploading(false);
     }
   }
 
@@ -75,6 +87,14 @@ function ReportItem() {
             required
           />
         </div>
+        <div>
+          <label>Photo (optional)</label>
+          <input
+            type="file"
+            accept="image/*"
+            onChange={(e) => setPhoto(e.target.files[0])}
+          />
+        </div>
 
         <div>
           <label>Date/Time {reportType === 'lost' ? 'Lost' : 'Found'}</label>
@@ -97,7 +117,9 @@ function ReportItem() {
         </div>
 
         {error && <p style={{ color: 'red' }}>{error}</p>}
-        <button type="submit">Submit Report</button>
+        <button type="submit" disabled={uploading}>
+          {uploading ? 'Submitting...' : 'Submit Report'}
+        </button>
       </form>
     </div>
   );

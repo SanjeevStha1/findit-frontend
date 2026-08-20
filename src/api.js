@@ -110,3 +110,43 @@ export async function createItem(itemData) {
 
   return response.json();
 }
+
+export async function getCloudinarySignature() {
+  const response = await apiFetch('/cloudinary-signature/');
+  return response.json();
+}
+
+export async function uploadImageToCloudinary(file) {
+  const { signature, timestamp, cloud_name, api_key } = await getCloudinarySignature();
+
+  const formData = new FormData();
+  formData.append('file', file);
+  formData.append('api_key', api_key);
+  formData.append('timestamp', timestamp);
+  formData.append('signature', signature);
+
+  const response = await fetch(
+    `https://api.cloudinary.com/v1_1/${cloud_name}/image/upload`,
+    { method: 'POST', body: formData }
+  );
+
+  if (!response.ok) {
+    throw new Error('Image upload failed');
+  }
+
+  const data = await response.json();
+  return data.secure_url; // the public HTTPS URL of the uploaded image
+}
+
+export async function attachImageToItem(itemId, imageUrl) {
+  const response = await apiFetch(`/items/${itemId}/images/`, {
+    method: 'POST',
+    body: JSON.stringify({ image_url: imageUrl }),
+  });
+
+  if (!response.ok) {
+    throw new Error('Failed to attach image to item');
+  }
+
+  return response.json();
+}
