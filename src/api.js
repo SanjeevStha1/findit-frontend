@@ -221,3 +221,8 @@ export async function markNotificationRead(id) {
   });
   return response.json();
 }
+
+export async function getMyItems() {
+  const response = await apiFetch('/items/mine/');
+  return response.json();
+}
