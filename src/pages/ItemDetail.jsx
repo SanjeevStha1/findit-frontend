@@ -78,6 +78,14 @@ function ItemDetail() {
           <p><Link to="/login">Log in</Link> to claim this item.</p>
         )
       )}
+
+      {isLoggedIn() && item.reported_by && (
+        <p>
+            <Link to={`/items/${item.id}/matches`}>
+            <button>View Possible Matches</button>
+            </Link>
+        </p>
+       )}
     </div>
   );
 }

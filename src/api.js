@@ -170,3 +170,41 @@ export async function getItem(id) {
   }
   return response.json();
 }
+
+export async function submitClaim(itemId, verificationAnswer) {
+  const response = await apiFetch(`/items/${itemId}/claim/`, {
+    method: 'POST',
+    body: JSON.stringify({ verification_answer: verificationAnswer }),
+  });
+  if (!response.ok) {
+    const data = await response.json();
+    throw new Error(JSON.stringify(data));
+  }
+  return response.json();
+}
+
+export async function getMyClaims() {
+  const response = await apiFetch('/claims/mine/');
+  return response.json();
+}
+
+export async function getReceivedClaims() {
+  const response = await apiFetch('/claims/received/');
+  return response.json();
+}
+
+export async function updateClaimStatus(claimId, status) {
+  const response = await apiFetch(`/claims/${claimId}/`, {
+    method: 'PATCH',
+    body: JSON.stringify({ status }),
+  });
+  if (!response.ok) {
+    throw new Error('Failed to update claim');
+  }
+  return response.json();
+}
+
+export async function getMatches(itemId) {
+  const response = await fetch(`${API_BASE}/items/${itemId}/matches/`);
+  return response.json();
+}
