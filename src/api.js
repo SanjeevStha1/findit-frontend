@@ -208,3 +208,16 @@ export async function getMatches(itemId) {
   const response = await fetch(`${API_BASE}/items/${itemId}/matches/`);
   return response.json();
 }
+
+export async function getNotifications() {
+  const response = await apiFetch('/notifications/');
+  return response.json();
+}
+
+export async function markNotificationRead(id) {
+  const response = await apiFetch(`/notifications/${id}/mark-read/`, {
+    method: 'PATCH',
+    body: JSON.stringify({}),
+  });
+  return response.json();
+}

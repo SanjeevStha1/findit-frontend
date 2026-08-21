@@ -9,6 +9,7 @@ import ItemDetail from './pages/ItemDetail';
 import ClaimForm from './pages/ClaimForm';
 import ReceivedClaims from './pages/ReceivedClaims';
 import MatchCandidates from './pages/MatchCandidates';
+import Notifications from './pages/Notifications';
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
         <Link to="/report">Report Item</Link> |{' '}
         <Link to="/browse">Browse</Link> |{' '}
         <Link to="/claims/received">My Claims Inbox</Link> |{' '}
+        <Link to="/notifications">Notifications</Link> |{' '}
       </nav>
 
       <Routes>
@@ -33,6 +35,7 @@ function App() {
         <Route path="/items/:id/claim" element={<ClaimForm />} />
         <Route path="/claims/received" element={<ReceivedClaims />} />
         <Route path="/items/:id/matches" element={<MatchCandidates />} />
+        <Route path="/notifications" element={<Notifications />} />
       </Routes>
     </BrowserRouter>
   );
