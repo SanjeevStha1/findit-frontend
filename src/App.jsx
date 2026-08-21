@@ -4,6 +4,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import ReportItem from './pages/ReportItem';
+import Browse from './pages/Browse';
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
         <Link to="/register">Register</Link> |{' '}
         <Link to="/dashboard">Dashboard</Link>
         <Link to="/report">Report Item</Link> |{' '}
+        <Link to="/browse">Browse</Link> |{' '}
       </nav>
 
       <Routes>
@@ -21,6 +23,7 @@ function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/report" element={<ReportItem />} />
+        <Route path="/browse" element={<Browse />} />
       </Routes>
     </BrowserRouter>
   );

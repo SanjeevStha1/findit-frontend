@@ -150,3 +150,15 @@ export async function attachImageToItem(itemId, imageUrl) {
 
   return response.json();
 }
+
+export async function getItems(filters = {}) {
+  const params = new URLSearchParams();
+  Object.entries(filters).forEach(([key, value]) => {
+    if (value !== '' && value !== null && value !== undefined) {
+      params.append(key, value);
+    }
+  });
+
+  const response = await fetch(`${API_BASE}/items/?${params.toString()}`);
+  return response.json();
+}
