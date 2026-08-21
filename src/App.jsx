@@ -5,6 +5,7 @@ import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import ReportItem from './pages/ReportItem';
 import Browse from './pages/Browse';
+import ItemDetail from './pages/ItemDetail';
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/report" element={<ReportItem />} />
         <Route path="/browse" element={<Browse />} />
+        <Route path="/items/:id" element={<ItemDetail />} />
       </Routes>
     </BrowserRouter>
   );

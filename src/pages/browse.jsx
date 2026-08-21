@@ -4,6 +4,7 @@ import L from 'leaflet';
 import icon from 'leaflet/dist/images/marker-icon.png';
 import iconShadow from 'leaflet/dist/images/marker-shadow.png';
 import { getItems, getCategories } from '../api';
+import { Link } from 'react-router-dom';
 
 const defaultIcon = L.icon({
   iconUrl: icon,
@@ -66,8 +67,10 @@ function Browse() {
         <ul>
           {items.map((item) => (
             <li key={item.id}>
-              <strong>{item.report_type.toUpperCase()}</strong> — {item.category_name}: {item.description}
-              {' '}({new Date(item.item_date).toLocaleDateString()})
+              <Link to={`/items/${item.id}`}>
+                <strong>{item.report_type.toUpperCase()}</strong> — {item.category_name}: {item.description}
+                {' '}({new Date(item.item_date).toLocaleDateString()})
+              </Link>
             </li>
           ))}
           {items.length === 0 && <p>No reports match these filters.</p>}
@@ -88,7 +91,9 @@ function Browse() {
                 icon={defaultIcon}
               >
                 <Popup>
-                  <strong>{item.report_type.toUpperCase()}</strong> — {item.category_name}
+                  <Link to={`/items/${item.id}`}>
+                    <strong>{item.report_type.toUpperCase()}</strong> — {item.category_name}
+                  </Link>
                   <br />
                   {item.description}
                 </Popup>

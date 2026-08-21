@@ -162,3 +162,11 @@ export async function getItems(filters = {}) {
   const response = await fetch(`${API_BASE}/items/?${params.toString()}`);
   return response.json();
 }
+
+export async function getItem(id) {
+  const response = await fetch(`${API_BASE}/items/${id}/`);
+  if (!response.ok) {
+    throw new Error('Report not found');
+  }
+  return response.json();
+}
