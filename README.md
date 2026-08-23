@@ -29,4 +29,4 @@ backend instance.
 - `/items/:id/matches` — AI-scored match candidates with breakdown
 - `/items/:id/claim` — Submit a claim
 - `/claims/received` — Review claims on your own reports
-- `/notifications` — Notification inbox
+- `/notifications` — Notification inbox 
