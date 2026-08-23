@@ -103,6 +103,18 @@ function ReceivedClaims() {
                 </p>
               </div>
 
+              {claim.status === 'approved' && claim.claimant_email && (
+                <div className="bg-[#D1ECE6] border border-[#00875A]/20 rounded-xl p-4">
+                  <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#00875A] mb-1">
+                    <MessageSquareQuote size={14} />
+                    <span>Claimant's contact:</span>
+                  </div>
+                  <p className="text-sm text-[#111827]">
+                    <span className="font-semibold">{claim.claimant_username}</span> — {claim.claimant_email}
+                  </p>
+                </div>
+              )}
+
               {/* Action Buttons for Pending State */}
               {claim.status === 'pending' && (
                   <>

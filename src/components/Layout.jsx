@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { MapPin, Bell, User, LogOut, Search, PlusCircle, Menu, X, Inbox } from 'lucide-react';
+import { MapPin, Bell, User, LogOut, Search, PlusCircle, Inbox, MessageSquareQuote, Menu, X } from 'lucide-react';
 import { isLoggedIn, logout, getNotifications } from '../api';
 
 function Layout({ children }) {
@@ -88,7 +88,17 @@ function Layout({ children }) {
                   <Inbox size={15} />
                   Claims Inbox
                 </Link>
-
+                <Link
+                  to="/claims/mine"
+                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-1.5 ${
+                    isCurrent('/claims/mine')
+                      ? 'bg-[#1C2723] text-white shadow-xs'
+                      : 'text-[#4B5563] hover:text-[#111827] hover:bg-black/5'
+                  }`}
+                >
+                  <MessageSquareQuote size={15} />
+                  My Claims
+                </Link>
                 <Link
                   to="/notifications"
                   className={`relative px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-1.5 ${

@@ -11,6 +11,7 @@ import ClaimForm from './pages/ClaimForm';
 import ReceivedClaims from './pages/ReceivedClaims';
 import MatchCandidates from './pages/MatchCandidates';
 import Notifications from './pages/Notifications';
+import MyClaims from './pages/MyClaims';
 
 function App() {
   return (
@@ -28,6 +29,7 @@ function App() {
           <Route path="/items/:id/matches" element={<MatchCandidates />} />
           <Route path="/claims/received" element={<ReceivedClaims />} />
           <Route path="/notifications" element={<Notifications />} />
+          <Route path="/claims/mine" element={<MyClaims />} />
         </Routes>
       </Layout>
     </BrowserRouter>
