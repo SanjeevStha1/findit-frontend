@@ -5,7 +5,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import ReportItem from './pages/ReportItem';
-import Browse from './pages/Browse';
+import Browse from './pages/browse';
 import ItemDetail from './pages/ItemDetail';
 import ClaimForm from './pages/ClaimForm';
 import ReceivedClaims from './pages/ReceivedClaims';
@@ -34,4 +34,4 @@ function App() {
   );
 }
 
-export default App;
+export default App; 

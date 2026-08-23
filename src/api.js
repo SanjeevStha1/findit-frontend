@@ -193,13 +193,14 @@ export async function getReceivedClaims() {
   return response.json();
 }
 
-export async function updateClaimStatus(claimId, status) {
+export async function updateClaimStatus(claimId, status, handoffDetails = '') {
   const response = await apiFetch(`/claims/${claimId}/`, {
     method: 'PATCH',
-    body: JSON.stringify({ status }),
+    body: JSON.stringify({ status, handoff_details: handoffDetails }),
   });
   if (!response.ok) {
-    throw new Error('Failed to update claim');
+    const data = await response.json();
+    throw new Error(JSON.stringify(data));
   }
   return response.json();
 }
@@ -226,3 +227,10 @@ export async function getMyItems() {
   const response = await apiFetch('/items/mine/');
   return response.json();
 }
+
+export async function markAllNotificationsRead() {
+  const response = await apiFetch('/notifications/mark-all-read/', {
+    method: 'POST',
+  });
+  return response.json();
+} 

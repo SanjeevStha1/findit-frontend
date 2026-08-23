@@ -4,7 +4,7 @@ import { MapContainer, TileLayer, Marker } from 'react-leaflet';
 import L from 'leaflet';
 import icon from 'leaflet/dist/images/marker-icon.png';
 import iconShadow from 'leaflet/dist/images/marker-shadow.png';
-import { ArrowLeft, Calendar, User, ShieldCheck, PackageSearch, Sparkles } from 'lucide-react';
+import { ArrowLeft, Calendar, User, ShieldCheck, PackageSearch, Sparkles, Lock, MapPin, Tag } from 'lucide-react';
 import { getItem, isLoggedIn } from '../api';
 
 const defaultIcon = L.icon({
@@ -15,13 +15,17 @@ const defaultIcon = L.icon({
 });
 
 function StatusBadge({ type }) {
-  const styles =
-    type === 'lost'
-      ? 'bg-orange-50 text-orange-600 border-orange-100'
-      : 'bg-emerald-50 text-emerald-600 border-emerald-100';
+  const isLost = type === 'lost';
   return (
-    <span className={`text-xs font-semibold px-3 py-1 rounded-full border ${styles}`}>
-      {type.toUpperCase()}
+    <span
+      className={`inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border ${
+        isLost
+          ? 'bg-[#FBE4DD] text-[#C83722] border-[#C83722]/20'
+          : 'bg-[#D1ECE6] text-[#00875A] border-[#00875A]/20'
+      }`}
+    >
+      <span className={`w-1.5 h-1.5 rounded-full ${isLost ? 'bg-[#C83722]' : 'bg-[#00875A]'}`} />
+      {type}
     </span>
   );
 }
@@ -35,40 +39,77 @@ function ItemDetail() {
     getItem(id).then(setItem).catch((err) => setError(err.message));
   }, [id]);
 
-  if (error) return <p className="text-red-600 text-center py-16">{error}</p>;
-  if (!item) return <p className="text-gray-400 text-center py-16">Loading...</p>;
+  if (error) {
+    return (
+      <div className="max-w-md mx-auto text-center py-20 bg-white rounded-3xl border border-[#E3ECE8] p-8 shadow-xs">
+        <p className="text-sm font-semibold text-[#C83722]">{error}</p>
+        <Link
+          to="/browse"
+          className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#00875A] hover:underline"
+        >
+          <ArrowLeft size={14} /> Back to Browse
+        </Link>
+      </div>
+    );
+  }
+
+  if (!item) {
+    return (
+      <div className="flex flex-col items-center justify-center py-24 space-y-3">
+        <div className="w-8 h-8 rounded-full border-2 border-[#00875A] border-t-transparent animate-spin" />
+        <p className="text-sm font-medium text-[#52605B]">Loading item details...</p>
+      </div>
+    );
+  }
 
   return (
-    <div>
-      <Link to="/browse" className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-900 mb-6">
-        <ArrowLeft size={16} /> Back to Browse
+    <div className="space-y-6 max-w-5xl mx-auto">
+      {/* Back Link */}
+      <Link
+        to="/browse"
+        className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#52605B] hover:text-[#111827] transition-colors"
+      >
+        <ArrowLeft size={15} /> Back to Directory
       </Link>
 
-      <div className="grid lg:grid-cols-2 gap-8">
-        {/* Left: image + map */}
-        <div className="space-y-4">
-          {item.images.length > 0 ? (
-            <img
-              src={item.images[0].image_url}
-              alt=""
-              className="w-full h-72 object-cover rounded-2xl border border-gray-100"
-            />
+      <div className="grid lg:grid-cols-12 gap-8 items-start">
+        
+        {/* Left Column: Visual Assets & Map */}
+        <div className="lg:col-span-7 space-y-5">
+          {/* Image */}
+          {item.images && item.images.length > 0 ? (
+            <div className="bg-white rounded-3xl border border-[#E3ECE8] p-2 shadow-xs overflow-hidden">
+              <img
+                src={item.images[0].image_url}
+                alt=""
+                className="w-full h-80 object-cover rounded-2xl"
+              />
+            </div>
           ) : (
-            <div className="w-full h-72 rounded-2xl bg-gray-50 border border-gray-100 flex items-center justify-center text-gray-300">
-              <PackageSearch size={40} />
+            <div className="w-full h-80 rounded-3xl bg-white border border-[#E3ECE8] shadow-xs flex flex-col items-center justify-center text-[#9CA3AF]">
+              <PackageSearch size={48} className="stroke-[1.5]" />
+              <p className="text-xs font-semibold mt-2">No photo uploaded</p>
             </div>
           )}
 
+          {/* Location Map Preview */}
           {item.display_latitude && item.display_longitude && (
-            <div>
-              <p className="text-xs text-gray-400 mb-2">
-                Approximate location — exact location is shared only after claim approval.
-              </p>
-              <div className="rounded-2xl overflow-hidden border border-gray-100">
+            <div className="bg-white rounded-3xl border border-[#E3ECE8] p-5 shadow-xs space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#111827]">
+                  <MapPin size={15} className="text-[#00875A]" />
+                  Approximate Location
+                </div>
+                <span className="text-[11px] text-[#6B7280]">
+                  Exact meetup location shared on approval
+                </span>
+              </div>
+              
+              <div className="rounded-2xl overflow-hidden border border-[#D5DFDA]">
                 <MapContainer
                   center={[item.display_latitude, item.display_longitude]}
                   zoom={14}
-                  style={{ height: '220px', width: '100%' }}
+                  style={{ height: '230px', width: '100%' }}
                 >
                   <TileLayer
                     url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -81,60 +122,98 @@ function ItemDetail() {
           )}
         </div>
 
-        {/* Right: details */}
-        <div>
-          <div className="flex items-center gap-2 mb-3">
-            <StatusBadge type={item.report_type} />
-            <span className="text-sm text-gray-400">{item.category_name}</span>
-          </div>
-
-          {item.private_notes_display && (
-            <div className="bg-amber-50 border border-amber-100 rounded-xl p-3 mb-4">
-              <p className="text-xs font-semibold text-amber-700 mb-1">Private Notes (only visible to you)</p>
-              <p className="text-sm text-amber-800">{item.private_notes_display}</p>
+        {/* Right Column: Item Information & Action Buttons */}
+        <div className="lg:col-span-5 space-y-6">
+          <div className="bg-white rounded-3xl border border-[#E3ECE8] p-6 sm:p-8 shadow-[0_10px_30px_-5px_rgba(0,0,0,0.03)] space-y-6">
+            
+            {/* Header badges */}
+            <div className="flex items-center justify-between">
+              <StatusBadge type={item.report_type} />
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#52605B] bg-[#F4F7F6] px-3 py-1 rounded-full border border-[#E3ECE8]">
+                <Tag size={12} className="text-[#00875A]" />
+                {item.category_name}
+              </span>
             </div>
-          )}          
 
-          <h1 className="text-2xl font-bold text-gray-900 mb-4">{item.description}</h1>
-
-          <div className="space-y-2.5 text-sm text-gray-600 mb-6">
-            <div className="flex items-center gap-2">
-              <Calendar size={16} className="text-gray-400" />
-              {new Date(item.item_date).toLocaleString()}
-            </div>
-            <div className="flex items-center gap-2">
-              <User size={16} className="text-gray-400" />
-              Reported by {item.reported_by}
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-3">
-            {isLoggedIn() && (
-              <Link
-                to={`/items/${item.id}/matches`}
-                className="flex items-center justify-center gap-2 py-3 rounded-xl font-semibold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 transition-all"
-              >
-                <Sparkles size={18} /> View Possible Matches
-              </Link>
-            )}
-
-            {item.report_type === 'found' && (
-              isLoggedIn() ? (
-                <Link
-                  to={`/items/${item.id}/claim`}
-                  className="flex items-center justify-center gap-2 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:shadow-lg hover:shadow-indigo-200 transition-all"
-                >
-                  <ShieldCheck size={18} /> Claim This Item
-                </Link>
-              ) : (
-                <p className="text-sm text-gray-500 text-center py-3 bg-gray-50 rounded-xl">
-                  <Link to="/login" className="text-indigo-600 font-medium hover:underline">Log in</Link>
-                  {' '}to claim this item.
+            {/* Confidential Notes if available */}
+            {item.private_notes_display && (
+              <div className="bg-[#FBE4DD]/60 border border-[#C83722]/20 rounded-2xl p-4 space-y-1">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-[#C83722] uppercase tracking-wider">
+                  <Lock size={13} />
+                  <span>Private Verification Note (Only you)</span>
+                </div>
+                <p className="text-xs text-[#52605B] leading-relaxed">
+                  {item.private_notes_display}
                 </p>
-              )
+              </div>
             )}
+
+            {/* Description */}
+            <div>
+              <h2 className="text-xs font-bold uppercase tracking-wider text-[#9CA3AF] mb-1">
+                Public Description
+              </h2>
+              <p className="text-lg font-bold text-[#111827] leading-snug">
+                {item.description}
+              </p>
+            </div>
+
+            {/* Metadata Rows */}
+            <div className="pt-4 border-t border-gray-100 space-y-3 text-xs text-[#52605B]">
+              <div className="flex items-center justify-between">
+                <span className="flex items-center gap-2 text-[#6B7280]">
+                  <Calendar size={15} /> Incident Date
+                </span>
+                <span className="font-semibold text-[#111827]">
+                  {new Date(item.item_date).toLocaleString()}
+                </span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="flex items-center gap-2 text-[#6B7280]">
+                  <User size={15} /> Reported By
+                </span>
+                <span className="font-semibold text-[#111827]">
+                  {item.reported_by}
+                </span>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="pt-4 border-t border-gray-100 space-y-3">
+              {isLoggedIn() && (
+                <Link
+                  to={`/items/${item.id}/matches`}
+                  className="w-full flex items-center justify-center gap-2 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#00875A] bg-[#D1ECE6] hover:bg-[#BFE5DD] transition-all shadow-xs"
+                >
+                  <Sparkles size={16} /> Check Candidate Matches
+                </Link>
+              )}
+
+              {item.report_type === 'found' && (
+                isLoggedIn() ? (
+                  <Link
+                    to={`/items/${item.id}/claim`}
+                    className="w-full flex items-center justify-center gap-2 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-[#C83722] hover:bg-[#B32F1C] transition-all shadow-xs active:scale-[0.99]"
+                  >
+                    <ShieldCheck size={16} /> Claim This Item
+                  </Link>
+                ) : (
+                  <div className="text-center py-3.5 px-4 bg-[#F4F7F6] rounded-2xl border border-[#E3ECE8]">
+                    <p className="text-xs text-[#52605B]">
+                      Is this item yours?{' '}
+                      <Link to="/login" className="text-[#00875A] font-bold hover:underline">
+                        Log in
+                      </Link>{' '}
+                      to submit a verification claim.
+                    </p>
+                  </div>
+                )
+              )}
+            </div>
+
           </div>
         </div>
+
       </div>
     </div>
   );

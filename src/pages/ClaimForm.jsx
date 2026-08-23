@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { ArrowLeft, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, ShieldCheck, CheckCircle2, Lock } from 'lucide-react';
 import { submitClaim } from '../api';
 
 function ClaimForm() {
@@ -28,58 +28,75 @@ function ClaimForm() {
 
   if (success) {
     return (
-      <div className="max-w-lg mx-auto text-center py-20">
-        <div className="w-16 h-16 mx-auto rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
-          <CheckCircle2 size={30} />
+      <div className="max-w-md mx-auto text-center py-20 bg-white rounded-3xl border border-[#E3ECE8] p-8 shadow-xs my-8">
+        <div className="w-16 h-16 mx-auto rounded-full bg-[#D1ECE6] text-[#00875A] flex items-center justify-center mb-5 shadow-xs">
+          <CheckCircle2 size={32} className="stroke-[2.5]" />
         </div>
-        <h2 className="text-xl font-bold text-gray-900">Claim submitted!</h2>
-        <p className="text-gray-500 mt-1">The finder will review it shortly.</p>
+        <h2 className="text-2xl font-extrabold text-[#111827] tracking-tight">Claim Submitted!</h2>
+        <p className="text-[#52605B] text-sm mt-2">
+          The finder will review your private verification details. Redirecting to your dashboard...
+        </p>
       </div>
     );
   }
 
   return (
-    <div className="max-w-lg mx-auto">
-      <Link to={`/items/${id}`} className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-900 mb-6">
-        <ArrowLeft size={16} /> Back to Report
+    <div className="max-w-xl mx-auto space-y-6">
+      {/* Back Link */}
+      <Link
+        to={`/items/${id}`}
+        className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#52605B] hover:text-[#111827] transition-colors"
+      >
+        <ArrowLeft size={15} /> Back to Report
       </Link>
 
-      <div className="flex items-center gap-2 mb-1">
-        <ShieldCheck size={22} className="text-indigo-600" />
-        <h1 className="text-2xl font-bold text-gray-900">Claim This Item</h1>
-      </div>
-      <p className="text-gray-500 mb-8">
-        Describe details only the true owner would know — contents, brand,
-        a scratch or mark, a serial number — to help the finder verify it's yours.
-      </p>
-
-      <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-gray-100 p-6 space-y-4">
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1.5">
-            Identifying details
-          </label>
-          <textarea
-            value={answer}
-            onChange={(e) => setAnswer(e.target.value)}
-            rows={5}
-            required
-            placeholder="e.g. It has a small scratch on the back and my student ID card inside..."
-            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
-          />
+      {/* Header card */}
+      <div className="text-left space-y-2">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#D5DFDA] shadow-2xs text-xs font-semibold text-[#00875A]">
+          <ShieldCheck size={14} />
+          <span>Ownership Verification Gateway</span>
         </div>
+        <h1 className="text-3xl font-extrabold text-[#111827] tracking-tight">Claim This Item</h1>
+        <p className="text-sm text-[#52605B] leading-relaxed">
+          Provide confidential details that only the true owner would know — such as exact internal contents, serial numbers, wallpapers, or marks.
+        </p>
+      </div>
 
-        {error && (
-          <p className="text-sm text-red-600 bg-red-50 rounded-lg px-3 py-2">{error}</p>
-        )}
+      {/* Form Card */}
+      <div className="bg-white rounded-3xl border border-[#E3ECE8] p-7 sm:p-8 shadow-[0_10px_30px_-5px_rgba(0,0,0,0.03)]">
+        <form onSubmit={handleSubmit} className="space-y-5">
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#374151] mb-2 flex items-center gap-1.5">
+              <Lock size={13} className="text-[#00875A]" />
+              Private Verification Details
+            </label>
+            <textarea
+              value={answer}
+              onChange={(e) => setAnswer(e.target.value)}
+              rows={5}
+              required
+              placeholder="e.g. The wallet contains my Nabil Bank card ending in 4092 and student ID with my name. There is a small scratch on the front fold."
+              className="w-full px-4 py-3 rounded-xl border border-[#D5DFDA] bg-white text-[#111827] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#00875A]/20 focus:border-[#00875A] transition-all text-sm leading-relaxed"
+            />
+          </div>
 
-        <button
-          type="submit"
-          disabled={loading}
-          className="w-full py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:shadow-lg hover:shadow-indigo-200 transition-all disabled:opacity-50"
-        >
-          {loading ? 'Submitting...' : 'Submit Claim'}
-        </button>
-      </form>
+          {error && (
+            <div className="text-xs text-[#C83722] bg-[#FBE4DD] border border-[#C83722]/20 rounded-xl px-4 py-3 font-medium">
+              {error}
+            </div>
+          )}
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full py-3.5 rounded-full font-bold uppercase tracking-wider text-xs text-white bg-[#C83722] hover:bg-[#B32F1C] active:scale-[0.99] shadow-xs transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+          >
+            <ShieldCheck size={16} />
+            {loading ? 'Submitting Claim...' : 'Send Verification Claim'}
+          </button>
+        </form>
+      </div>
+
     </div>
   );
 }

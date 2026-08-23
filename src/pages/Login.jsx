@@ -25,60 +25,74 @@ function Login() {
   }
 
   return (
-    <div className="min-h-[70vh] flex items-center justify-center">
-      <div className="w-full max-w-sm">
+    <div className="min-h-[75vh] flex items-center justify-center py-6">
+      <div className="w-full max-w-md">
+        
+        {/* Header Branding */}
         <div className="text-center mb-8">
-          <span className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white mb-4">
-            <MapPin size={22} />
-          </span>
-          <h1 className="text-2xl font-bold text-gray-900">Welcome back</h1>
-          <p className="text-gray-500 text-sm mt-1">Log in to your FindIt account</p>
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#00875A] text-white shadow-sm shadow-[#00875A]/20 mb-4">
+            <MapPin size={26} className="stroke-[2.5]" />
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#111827] tracking-tight">Welcome Back</h1>
+          <p className="text-[#52605B] text-sm mt-1.5">Sign in to your FindIt account to manage your reports</p>
         </div>
 
-        <form
-          onSubmit={handleSubmit}
-          className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 space-y-4"
-        >
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Username</label>
-            <input
-              type="text"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              required
-              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
-            />
-          </div>
+        {/* Floating Form Card */}
+        <div className="bg-white rounded-3xl border border-[#E3ECE8] p-7 sm:p-9 shadow-[0_10px_30px_-5px_rgba(0,0,0,0.04)]">
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#374151] mb-2">
+                Username
+              </label>
+              <input
+                type="text"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                required
+                placeholder="e.g. sanjeev"
+                className="w-full px-4 py-3 rounded-xl border border-[#D5DFDA] bg-white text-[#111827] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#00875A]/20 focus:border-[#00875A] transition-all text-sm"
+              />
+            </div>
 
-          {error && (
-            <p className="text-sm text-red-600 bg-red-50 rounded-lg px-3 py-2">{error}</p>
-          )}
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#374151] mb-2">
+                Password
+              </label>
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                placeholder="••••••••"
+                className="w-full px-4 py-3 rounded-xl border border-[#D5DFDA] bg-white text-[#111827] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#00875A]/20 focus:border-[#00875A] transition-all text-sm"
+              />
+            </div>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full py-2.5 rounded-xl font-semibold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:shadow-lg hover:shadow-indigo-200 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
-          >
-            <LogIn size={18} /> {loading ? 'Logging in...' : 'Log In'}
-          </button>
-        </form>
+            {error && (
+              <div className="text-xs text-[#C83722] bg-[#FBE4DD] border border-[#C83722]/20 rounded-xl px-4 py-3 font-medium">
+                {error}
+              </div>
+            )}
 
-        <p className="text-center text-sm text-gray-500 mt-6">
-          Don't have an account?{' '}
-          <Link to="/register" className="text-indigo-600 font-medium hover:underline">
-            Sign up
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full py-3.5 rounded-full font-semibold text-white bg-[#C83722] hover:bg-[#B32F1C] active:scale-[0.99] transition-all shadow-xs disabled:opacity-50 flex items-center justify-center gap-2 text-sm"
+            >
+              <LogIn size={17} />
+              {loading ? 'Authenticating...' : 'Sign In'}
+            </button>
+          </form>
+        </div>
+
+        {/* Footer Link */}
+        <p className="text-center text-sm text-[#52605B] mt-6">
+          Don't have an account yet?{' '}
+          <Link to="/register" className="text-[#00875A] font-semibold hover:underline">
+            Create an account
           </Link>
         </p>
+
       </div>
     </div>
   );
