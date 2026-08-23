@@ -1,16 +1,32 @@
-# React + Vite
+# FindIt — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React (Vite) + Tailwind CSS frontend for FindIt, an AI-powered Lost &
+Found platform for Kathmandu.
 
-Currently, two official plugins are available:
+**Full project documentation, AI/ML methodology, and architecture details
+are in the backend repository:**
+[github.com/SanjeevStha1/findit](https://github.com/SanjeevStha1/findit)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Setup
 
-## React Compiler
+```bash
+git clone https://github.com/SanjeevStha1/findit-frontend.git
+cd findit-frontend
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Update the `API_BASE` constant in `src/api.js` to point to your running
+backend instance.
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Key Pages
+- `/` — Landing
+- `/register`, `/login` — Auth
+- `/dashboard` — User home: reports, notifications, quick actions
+- `/report` — Report a lost or found item (map picker, photo upload)
+- `/browse` — List/map browse with filters
+- `/items/:id` — Report detail
+- `/items/:id/matches` — AI-scored match candidates with breakdown
+- `/items/:id/claim` — Submit a claim
+- `/claims/received` — Review claims on your own reports
+- `/notifications` — Notification inbox
