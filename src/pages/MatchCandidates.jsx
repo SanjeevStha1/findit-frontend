@@ -121,8 +121,12 @@ function MatchCandidates() {
                   />
                   <ScoreBar label="Date proximity" value={m.score_breakdown.date} />
                   <ScoreBar label="Description similarity" value={m.score_breakdown.text} />
+                      {m.score_breakdown.image !== undefined && (
+                        <ScoreBar label="Photo similarity" value={m.score_breakdown.image} />
+                      )}
                 </div>
               )}
+              
             </div>
           ))}
         </div>

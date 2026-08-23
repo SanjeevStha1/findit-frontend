@@ -88,6 +88,13 @@ function ItemDetail() {
             <span className="text-sm text-gray-400">{item.category_name}</span>
           </div>
 
+          {item.private_notes_display && (
+            <div className="bg-amber-50 border border-amber-100 rounded-xl p-3 mb-4">
+              <p className="text-xs font-semibold text-amber-700 mb-1">Private Notes (only visible to you)</p>
+              <p className="text-sm text-amber-800">{item.private_notes_display}</p>
+            </div>
+          )}          
+
           <h1 className="text-2xl font-bold text-gray-900 mb-4">{item.description}</h1>
 
           <div className="space-y-2.5 text-sm text-gray-600 mb-6">

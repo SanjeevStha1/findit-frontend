@@ -23,6 +23,7 @@ function ReportItem() {
   const [success, setSuccess] = useState(false);
   const [uploading, setUploading] = useState(false);
   const navigate = useNavigate();
+  const [privateNotes, setPrivateNotes] = useState('');
 
   useEffect(() => {
     if (!isLoggedIn()) {
@@ -45,6 +46,7 @@ function ReportItem() {
         item_date: itemDate,
         latitude: Number(latitude),
         longitude: Number(longitude),
+        private_notes: privateNotes,
       });
 
       if (photo) {
@@ -125,6 +127,17 @@ function ReportItem() {
               required
               rows={4}
               placeholder="Color, brand, distinguishing marks..."
+              className={inputClass}
+            />
+          </div>
+
+          <div>
+            <label className={labelClass}>Private Verification Notes (optional, only you can see this)</label>
+            <textarea
+              value={privateNotes}
+              onChange={(e) => setPrivateNotes(e.target.value)}
+              rows={2}
+              placeholder="e.g. Exact serial number, a hidden scratch, contents only the owner would know..."
               className={inputClass}
             />
           </div>
