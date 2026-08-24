@@ -164,7 +164,10 @@ export async function getItems(filters = {}) {
 }
 
 export async function getItem(id) {
-  const response = await fetch(`${API_BASE}/items/${id}/`);
+  const token = getAccessToken();
+  const response = await fetch(`${API_BASE}/items/${id}/`, {
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  });
   if (!response.ok) {
     throw new Error('Report not found');
   }
@@ -234,3 +237,13 @@ export async function markAllNotificationsRead() {
   });
   return response.json();
 } 
+
+export async function resolveItem(itemId) {
+  const response = await apiFetch(`/items/${itemId}/resolve/`, {
+    method: 'POST',
+  });
+  if (!response.ok) {
+    throw new Error('Failed to mark item as resolved');
+  }
+  return response.json();
+}

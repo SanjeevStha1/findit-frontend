@@ -5,7 +5,7 @@ import L from 'leaflet';
 import icon from 'leaflet/dist/images/marker-icon.png';
 import iconShadow from 'leaflet/dist/images/marker-shadow.png';
 import { ArrowLeft, Calendar, User, ShieldCheck, PackageSearch, Sparkles, Lock, MapPin, Tag } from 'lucide-react';
-import { getItem, isLoggedIn } from '../api';
+import { getItem, isLoggedIn, resolveItem } from '../api';
 
 const defaultIcon = L.icon({
   iconUrl: icon,
@@ -34,10 +34,26 @@ function ItemDetail() {
   const { id } = useParams();
   const [item, setItem] = useState(null);
   const [error, setError] = useState(null);
+  const [resolving, setResolving] = useState(false);
 
   useEffect(() => {
     getItem(id).then(setItem).catch((err) => setError(err.message));
   }, [id]);
+
+  async function handleResolve() {
+    if (!window.confirm('Mark this item as returned/recovered? It will be removed from public listings.')) {
+      return;
+    }
+    setResolving(true);
+    try {
+      await resolveItem(item.id);
+      setItem({ ...item, status: 'resolved' });
+    } catch (err) {
+      alert(err.message);
+    } finally {
+      setResolving(false);
+    }
+  }
 
   if (error) {
     return (
@@ -188,6 +204,22 @@ function ItemDetail() {
                   <Sparkles size={16} /> Check Candidate Matches
                 </Link>
               )}
+
+                {item.is_owner && item.status === 'active' && (
+                  <button
+                    onClick={handleResolve}
+                    disabled={resolving}
+                    className="w-full flex items-center justify-center gap-2 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-emerald-600 hover:bg-emerald-700 transition-all shadow-xs disabled:opacity-50"
+                  >
+                    {resolving ? 'Marking...' : `Mark as ${item.report_type === 'lost' ? 'Recovered' : 'Returned'}`}
+                  </button>
+                )}
+
+                {item.status === 'resolved' && (
+                  <p className="text-sm text-emerald-600 font-semibold text-center py-2">
+                    ✓ This item has been {item.report_type === 'lost' ? 'recovered' : 'returned'}.
+                  </p>
+                )}
 
               {item.report_type === 'found' && (
                 isLoggedIn() ? (
